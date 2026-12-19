@@ -10,6 +10,7 @@ import cookieParser from "cookie-parser";
 import fileUpload from "express-fileupload";
 
 const app = express();
+app.set("trust proxy", 1);
 config({ path: "./config/config.env" });
 
 
@@ -37,9 +38,10 @@ app.use("/api/v1/job", jobRouter);
 app.use("/api/v1/application", applicationRouter);
 dbConnection();
 
-app.use(errorMiddleware);
 app.get('/', (req, res) => {
   res.send('API is working!');
 });
+
+app.use(errorMiddleware);
 
 export default app;

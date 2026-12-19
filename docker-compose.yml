@@ -1,0 +1,60 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: career-connect-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - cc-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: career-connect-backend
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - FRONTEND_URL=http://localhost:5173
+      - DB_URL=mongodb://mongo:27017/career_connect
+      - JWT_SECRET=${JWT_SECRET:-insecure_career_jwt_secret}
+      - JWT_EXPIRE=7d
+      - COOKIE_EXPIRE=7
+      - CLOUDINARY_CLIENT_NAME=${CLOUDINARY_CLIENT_NAME}
+      - CLOUDINARY_CLIENT_API=${CLOUDINARY_CLIENT_API}
+      - CLOUDINARY_CLIENT_SECRET=${CLOUDINARY_CLIENT_SECRET}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - cc-network
+
+  mongo:
+    image: mongo:7.0
+    container_name: career-connect-mongo
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - cc-mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cc-network
+
+networks:
+  cc-network:
+    driver: bridge
+
+volumes:
+  cc-mongo-data:

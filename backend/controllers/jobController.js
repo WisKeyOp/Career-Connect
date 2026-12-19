@@ -6,9 +6,11 @@ export const getAllJobs = catchAsyncErrors(async (req, res, next) => {
   const { category } = req.query; // ✅ get ?category= from URL
   const filter = { expired: false };
 
-  if (category) {
-    //filter.category = category; // ✅ add category filter if present
-    filter.category = { $regex: category, $options: "i" };
+  if (category && typeof category === "string") {
+    const safeCategory = category.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&").slice(0, 100);
+    if (safeCategory) {
+      filter.category = { $regex: safeCategory, $options: "i" };
+    }
   }
 
   const jobs = await Job.find(filter);

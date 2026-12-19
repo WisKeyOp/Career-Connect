@@ -74,7 +74,7 @@ p {
 
 .authPage {
   display: flex;
-  min-width: 1500px;
+  width: 100%;
   max-width: 1500px;
   margin: 0 auto;
   min-height: 100vh;
@@ -244,7 +244,7 @@ p {
 }
 .heroSection .container,
 .heroSection .details {
-  min-width: 1500px;
+  width: 100%;
   max-width: 1500px;
   margin: 0 auto;
 }
@@ -370,7 +370,7 @@ p {
 }
 .howitworks .container {
   max-width: 1500px;
-  min-width: 1500px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   margin: 0 auto;
@@ -431,7 +431,7 @@ p {
 }
 
 .categories {
-  min-width: 1500px;
+  width: 100%;
   max-width: 1500px;
   display: flex;
   flex-direction: column;
@@ -504,7 +504,7 @@ p {
   padding: 50px 0;
 }
 .companies .container {
-  min-width: 1500px;
+  width: 100%;
   max-width: 1500px;
   margin: 0 auto;
   display: flex;
@@ -593,7 +593,7 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 1500px;
+  width: 100%;
   max-width: 1500px;
   margin: 0 auto;
   gap: 35px;
@@ -667,7 +667,7 @@ p {
 }
 .jobDetail .container {
   max-width: 1500px;
-  min-width: 1500px;
+  width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -711,7 +711,7 @@ p {
   flex-direction: column;
 }
 .application .container {
-  min-width: 1500px;
+  width: 100%;
   max-width: 1500px;
   margin: 0 auto;
   display: flex;
@@ -774,7 +774,7 @@ p {
 }
 .my_applications .container {
   max-width: 1500px;
-  min-width: 1500px;
+  width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -877,7 +877,7 @@ p {
 }
 .job_post .container {
   max-width: 1500px;
-  min-width: 1500px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 35px;
@@ -977,7 +977,7 @@ p {
   min-height: 870px;
 }
 .myJobs .container {
-  min-width: 1500px;
+  width: 100%;
   max-width: 1500px;
   /* margin-top: 50px; */
   margin: 0 auto;
@@ -1156,7 +1156,7 @@ nav {
 }
 nav .container {
   max-width: 1500px;
-  min-width: 1500px;
+  width: 100%;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
